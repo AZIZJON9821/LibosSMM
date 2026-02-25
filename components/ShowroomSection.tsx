@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Camera, Maximize2 } from 'lucide-react';
+import { Maximize2 } from 'lucide-react';
 
 const galleryImages = [
   { src: '/images/real/showroom-main.jpg', label: 'Markaziy Showroom' },
@@ -22,7 +22,7 @@ export function ShowroomSection() {
             Bizning <span className="text-goldAccent">Showroom</span>
           </h2>
           <p className="max-w-xl text-lg text-greenDeep/60">
-            Mebellarimizni jonli ko'rish va ularning sifatiga shaxsan ishonch hosil qilish uchun showroomimizga tashrif buyuring.
+            Mebellarimizni jonli ko&apos;rish va ularning sifatiga shaxsan ishonch hosil qilish uchun showroomimizga tashrif buyuring.
           </p>
         </div>
 

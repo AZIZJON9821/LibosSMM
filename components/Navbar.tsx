@@ -2,12 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ShoppingBag, Search, Phone } from 'lucide-react';
+import { Menu, X, ShoppingBag, Phone } from 'lucide-react';
 import Link from 'next/link';
 
 const navLinks = [
   { label: 'Katalog', href: '#mebel' },
-  { label: 'To\'plamlar', href: '#aksessuarlar' },
+  { label: 'To&apos;plamlar', href: '#aksessuarlar' },
   { label: 'Biz haqimizda', href: '#biz-haqimizda' },
   { label: 'Kontakt', href: '#footer' },
 ];

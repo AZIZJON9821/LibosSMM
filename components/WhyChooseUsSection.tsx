@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ShieldCheck, Sparkles, Globe, Zap, Heart } from 'lucide-react';
+import { ShieldCheck, Sparkles, Globe, Zap } from 'lucide-react';
 
 const features = [
   {
@@ -11,12 +11,12 @@ const features = [
   },
   {
     title: '2 Yillik Kafolat',
-    desc: 'Sifatga ishonchimiz komil, shuning uchun to\'liq kafolat beramiz.',
+    desc: 'Sifatga ishonchimiz komil, shuning uchun to&apos;liq kafolat beramiz.',
     icon: ShieldCheck
   },
   {
     title: 'Tezkor Yetkazish',
-    desc: '10 kun ichida xavfsiz logistika xizmati butun respublika bo\'ylab.',
+    desc: '10 kun ichida xavfsiz logistika xizmati butun respublika bo&apos;ylab.',
     icon: Zap
   },
   {

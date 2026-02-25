@@ -45,13 +45,13 @@ export function AboutSection() {
             >
               <h2 className="mb-8 font-display text-5xl font-black leading-[1.1] tracking-tighter text-greenDeep sm:text-6xl">
                 Har bir chiziqda <br />
-                <span className="text-goldAccent italic">ideal uyg'unlik</span>
+                <span className="text-goldAccent italic">ideal uyg&apos;unlik</span>
               </h2>
 
               <p className="mb-10 text-lg leading-relaxed text-greenDeep/60">
-                Sof Mebel — bu shunchaki mebel do'koni emas. Biz uyingizda qulaylik va
-                estetikani yaratishda sizga ko'maklashadigan professional jamoamiz.
-                O'n yillik tajribamiz va sifatga bo'lgan sadoqatimiz bilan biz siz kutgan natijani ta'minlaymiz.
+                Sof Mebel — bu shunchaki mebel do&apos;koni emas. Biz uyingizda qulaylik va
+                estetikani yaratishda sizga ko&apos;maklashadigan professional jamoamiz.
+                O&apos;n yillik tajribamiz va sifatga bo&apos;lgan sadoqatimiz bilan biz siz kutgan natijani ta&apos;minlaymiz.
               </p>
 
               <div className="grid gap-8 sm:grid-cols-2">
@@ -70,7 +70,7 @@ export function AboutSection() {
 
               <div className="mt-12">
                 <button className="flex items-center gap-3 text-sm font-black uppercase tracking-widest text-greenDeep transition-all hover:text-goldAccent">
-                  Biz haqimizda ko'proq
+                  Biz haqimizda ko&apos;proq
                   <ArrowRight size={20} className="text-goldAccent" />
                 </button>
               </div>

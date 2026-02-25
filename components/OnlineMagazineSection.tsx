@@ -25,7 +25,7 @@ export function OnlineMagazineSection() {
         <div className="mb-12 flex items-end justify-between">
           <div>
             <h2 className="mb-4 font-display text-4xl font-black text-greenDeep lg:text-5xl">Blog & Maqolalar</h2>
-            <p className="text-lg text-greenDeep/60">Interyer dizayni va mebel tanlash bo'yicha mutaxassis maslahatlari.</p>
+            <p className="text-lg text-greenDeep/60">Interyer dizayni va mebel tanlash bo&apos;yicha mutaxassis maslahatlari.</p>
           </div>
           <span className="hidden md:block text-[10px] font-black uppercase tracking-widest text-goldAccent">Tez orada</span>
         </div>

@@ -40,7 +40,7 @@ export function Footer() {
             </Link>
             <p className="mb-8 max-w-md text-lg leading-relaxed text-white/60">
               Premium interyerlar uchun professional mebel yechimlari.
-              Sifat va ishonch uyg'unligini biz bilan kashf eting.
+              Sifat va ishonch uyg&apos;unligini biz bilan kashf eting.
             </p>
             <div className="flex gap-4">
               {[Instagram, Facebook, Send].map((Icon, idx) => (

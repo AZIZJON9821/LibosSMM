@@ -1,7 +1,4 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { Calendar, ArrowRight, Phone } from 'lucide-react';
+import { Calendar, Phone } from 'lucide-react';
 
 export function CTASection() {
   return (
@@ -25,7 +22,7 @@ export function CTASection() {
                 Uchrashuv belgilash
               </button>
               <button className="flex h-16 items-center justify-center gap-3 rounded-xl border border-white/20 px-10 text-sm font-black uppercase tracking-widest text-white transition-all hover:bg-white/10">
-                Bog'lanish
+                Bog&apos;lanish
                 <Phone size={20} />
               </button>
             </div>

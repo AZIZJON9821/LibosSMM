@@ -31,8 +31,8 @@ export function Hero() {
               </h1>
 
               <p className="mb-10 text-lg leading-relaxed text-greenDeep/60">
-                Biz nafaqat mebel sotamiz, balki uyingizda qulaylik va estetika uyg'unligini yaratamiz.
-                Har bir detalda hashamat va san'at mujassam.
+                Biz nafaqat mebel sotamiz, balki uyingizda qulaylik va estetika uyg&apos;unligini yaratamiz.
+                Har bir detalda hashamat va san&apos;at mujassam.
               </p>
 
               <div className="mb-10 flex flex-wrap gap-6">
@@ -46,11 +46,11 @@ export function Hero() {
 
               <div className="flex flex-col gap-4 sm:flex-row">
                 <button className="flex h-16 items-center justify-center gap-3 rounded-xl bg-greenDeep px-10 text-sm font-bold uppercase tracking-widest text-white transition-all hover:bg-goldAccent">
-                  Katalogni ko'rish
+                  Katalogni ko&apos;rish
                   <ArrowRight size={18} />
                 </button>
                 <button className="flex h-16 items-center justify-center rounded-xl border border-greenDeep/10 bg-white px-10 text-sm font-bold uppercase tracking-widest text-greenDeep transition-all hover:bg-greenDeep/5">
-                  Biz bilan bog'lanish
+                  Biz bilan bog&apos;lanish
                 </button>
               </div>
             </motion.div>

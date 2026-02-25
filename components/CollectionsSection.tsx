@@ -39,7 +39,7 @@ export function CollectionsSection() {
         {/* Header */}
         <div className="mb-20">
           <h2 className="mb-6 font-display text-5xl font-black leading-[1.1] tracking-tighter text-greenDeep lg:text-6xl">
-            Sifatli to'plamlar <br />
+            Sifatli to&apos;plamlar <br />
             <span className="text-goldAccent italic">har bir xona uchun</span>
           </h2>
           <p className="max-w-xl text-lg text-greenDeep/60">
@@ -83,7 +83,7 @@ export function CollectionsSection() {
 
         <div className="mt-20 flex justify-center">
           <button className="flex h-16 items-center justify-center gap-3 rounded-xl border border-greenDeep/10 bg-white px-10 text-sm font-bold uppercase tracking-widest text-greenDeep transition-all hover:bg-greenDeep hover:text-white">
-            Barcha to'plamlarni ko'rish
+            Barcha to&apos;plamlarni ko&apos;rish
             <ArrowRight size={18} />
           </button>
         </div>
