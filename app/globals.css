@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-green: #1f3d2b;
+  --color-green-dark: #13291d;
+  --color-beige: #f5f2eb;
+  --color-gold: #c6a969;
+  --color-gold-hover: #d3b57b;
+  --color-white: #ffffff;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 18% 10%, #f9f5ef, #f0ece3 35%, #ece8df 100%);
+  color: var(--color-green);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: rgba(198, 169, 105, 0.35);
+  color: var(--color-green);
+}
+
+@layer utilities {
+  .glass-card {
+    background: rgba(245, 242, 235, 0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(245, 242, 235, 0.25);
+  }
+
+  .glass-card-dark {
+    background: rgba(31, 61, 43, 0.15);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(245, 242, 235, 0.1);
+  }
+
+  .soft-ring {
+    box-shadow: 0 10px 40px rgba(31, 61, 43, 0.18);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #c6a969 0%, #e8d5a7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
