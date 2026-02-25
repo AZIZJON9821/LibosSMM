@@ -2,101 +2,65 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { Camera, Maximize2 } from 'lucide-react';
 
-const images = [
-  {
-    src: '/images/real/showroom-main.jpg',
-    alt: 'Premium showroom zonasi',
-    label: 'Main Hall'
-  },
-  {
-    src: '/images/real/showroom-side-1.jpg',
-    alt: 'Zamonaviy ovqatlanish zonasi',
-    label: 'Dining Area'
-  },
-  {
-    src: '/images/real/showroom-side-2.jpg',
-    alt: 'Minimalist mehmonxona interyeri',
-    label: 'Living Suite'
-  }
+const galleryImages = [
+  { src: '/images/real/showroom-main.jpg', label: 'Markaziy Showroom' },
+  { src: '/images/real/showroom-side-1.jpg', label: 'Oshxona Brend-Zonasi' },
+  { src: '/images/real/showroom-side-2.jpg', label: 'Dam olish hududi' },
+  { src: '/images/real/collection-bedroom.jpg', label: 'Yotoqxona Suite' }
 ];
 
 export function ShowroomSection() {
   return (
-    <section id="aksessuarlar" className="mx-auto mt-20 w-full max-w-7xl px-5 sm:px-8 lg:mt-32 lg:px-10">
-      <div className="mb-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-        <div className="max-w-2xl">
-          <motion.p
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-goldAccent"
-          >
-            Showroom
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="mt-4 font-display text-4xl leading-[1.2] text-greenDeep sm:text-5xl"
-          >
-            Jonli interyer <span className="italic text-goldAccent">ilhomlari</span>
-          </motion.h2>
+    <section id="aksessuarlar" className="bg-white py-24 lg:py-40">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+
+        {/* Header */}
+        <div className="mb-20">
+          <h2 className="mb-6 font-display text-5xl font-black leading-[1.1] tracking-tighter text-greenDeep lg:text-6xl">
+            Bizning <span className="text-goldAccent">Showroom</span>
+          </h2>
+          <p className="max-w-xl text-lg text-greenDeep/60">
+            Mebellarimizni jonli ko'rish va ularning sifatiga shaxsan ishonch hosil qilish uchun showroomimizga tashrif buyuring.
+          </p>
         </div>
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="rounded-full border border-greenDeep/10 bg-white px-8 py-3 text-sm font-bold text-greenDeep shadow-sm transition-all hover:shadow-md"
-        >
-          Virtual Tur
-        </motion.button>
-      </div>
 
-      <div className="grid gap-6 md:grid-cols-12 md:grid-rows-2 h-[600px] md:h-[700px]">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="group relative h-full overflow-hidden rounded-[2.5rem] md:col-span-8 md:row-span-2"
-        >
-          <Image
-            src={images[0].src}
-            alt={images[0].alt}
-            fill
-            className="object-cover transition-transform duration-1000 group-hover:scale-110"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-greenDeep/60 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-80" />
-          <div className="absolute bottom-8 left-8">
-            <p className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-goldAccent">Eksklyuziv</p>
-            <h3 className="mt-2 text-2xl font-bold text-white">{images[0].label}</h3>
-          </div>
-        </motion.div>
+        {/* Gallery Grid */}
+        <div className="grid gap-8 md:grid-cols-2">
+          {galleryImages.map((item, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, scale: 0.98 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: idx * 0.1 }}
+              className="group relative h-[400px] overflow-hidden rounded-3xl"
+            >
+              <Image
+                src={item.src}
+                alt={item.label}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity group-hover:opacity-100" />
 
-        {images.slice(1).map((image, idx) => (
-          <motion.div
-            key={image.label}
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 + idx * 0.2, duration: 0.8 }}
-            className="group relative h-full overflow-hidden rounded-[2rem] md:col-span-4"
-          >
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              className="object-cover transition-transform duration-1000 group-hover:scale-110"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-greenDeep/60 via-transparent to-transparent opacity-60" />
-            <div className="absolute bottom-6 left-6">
-              <h3 className="text-xl font-bold text-white">{image.label}</h3>
-            </div>
-          </motion.div>
-        ))}
+              <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-all group-hover:opacity-100">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white">
+                  <Maximize2 size={32} />
+                </div>
+              </div>
+
+              <div className="absolute bottom-8 left-8">
+                <p className="text-sm font-black uppercase tracking-widest text-white">{item.label}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
       </div>
     </section>
   );
 }
+
 

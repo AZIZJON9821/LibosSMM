@@ -2,76 +2,85 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { Award, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
+
+const highlights = [
+  { icon: Award, title: 'Eksklyuziv Dizayn', text: 'Har bir loyiha uchun individual va takrorlanmas yechimlar.' },
+  { icon: ShieldCheck, title: 'Sifat Kafolati', text: 'Yevropa standartlari asosida yaratilgan chidamli mebellar.' },
+];
 
 export function AboutSection() {
   return (
-    <section id="biz-haqimizda" className="mx-auto mt-20 w-full max-w-7xl px-5 sm:px-8 lg:mt-32 lg:px-10">
-      <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-100px' }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="grid gap-12 rounded-[2.5rem] bg-[#e9e4d8] p-8 shadow-soft md:grid-cols-2 md:items-center md:p-16"
-      >
-        <div className="order-2 md:order-1">
-          <motion.p
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-goldAccent"
-          >
-            Biz haqimizda
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="mt-4 font-display text-4xl leading-[1.2] text-greenDeep sm:text-5xl"
-          >
-            Har bir uy uchun <span className="italic">nafis</span> yechim
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="mt-6 text-lg leading-relaxed text-greenDeep/80"
-          >
-            Biz mijozlarimizga sifatli, zamonaviy va uzoq xizmat qiladigan mebellarni taklif qilamiz. Bizning har bir mahsulotimiz uyingizning o‘ziga xosligini ta’kidlab turadi.
-          </motion.p>
+    <section id="biz-haqimizda" className="bg-white py-24 lg:py-40">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.5, duration: 0.6 }}
-            className="mt-10 flex flex-wrap gap-4 text-xs font-bold uppercase tracking-wider"
-          >
-            <span className="rounded-full bg-greenDeep px-6 py-3 text-beigeLight shadow-lg shadow-greenDeep/10">Yuqori sifat</span>
-            <span className="rounded-full bg-white px-6 py-3 text-greenDeep shadow-md shadow-gray-200/50">Individual dizayn</span>
-            <span className="rounded-full bg-white px-6 py-3 text-greenDeep shadow-md shadow-gray-200/50">Tez yetkazib berish</span>
-          </motion.div>
+          {/* Image Column */}
+          <div className="relative">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl lg:rounded-[4rem]">
+              <Image
+                src="/images/real/about.jpg"
+                alt="Sof Mebel Craftsmanship"
+                fill
+                className="object-cover"
+              />
+            </div>
+
+            <div className="absolute -bottom-10 -right-6 hidden w-64 rounded-3xl bg-greenDeep p-8 text-white shadow-2xl lg:block">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-goldAccent text-greenDeep">
+                <Sparkles size={24} />
+              </div>
+              <p className="text-3xl font-black text-goldAccent">12 yillik</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-white/60">Sifatli tajriba</p>
+            </div>
+          </div>
+
+          {/* Content Column */}
+          <div className="max-w-2xl">
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              <h2 className="mb-8 font-display text-5xl font-black leading-[1.1] tracking-tighter text-greenDeep sm:text-6xl">
+                Har bir chiziqda <br />
+                <span className="text-goldAccent italic">ideal uyg'unlik</span>
+              </h2>
+
+              <p className="mb-10 text-lg leading-relaxed text-greenDeep/60">
+                Sof Mebel — bu shunchaki mebel do'koni emas. Biz uyingizda qulaylik va
+                estetikani yaratishda sizga ko'maklashadigan professional jamoamiz.
+                O'n yillik tajribamiz va sifatga bo'lgan sadoqatimiz bilan biz siz kutgan natijani ta'minlaymiz.
+              </p>
+
+              <div className="grid gap-8 sm:grid-cols-2">
+                {highlights.map((item, idx) => (
+                  <div key={idx} className="flex flex-col gap-4">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-greenDeep/5 text-goldAccent">
+                      <item.icon size={24} />
+                    </div>
+                    <div>
+                      <h4 className="mb-2 text-base font-black text-greenDeep">{item.title}</h4>
+                      <p className="text-sm leading-relaxed text-greenDeep/50">{item.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-12">
+                <button className="flex items-center gap-3 text-sm font-black uppercase tracking-widest text-greenDeep transition-all hover:text-goldAccent">
+                  Biz haqimizda ko'proq
+                  <ArrowRight size={20} className="text-goldAccent" />
+                </button>
+              </div>
+            </motion.div>
+          </div>
+
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="order-1 relative aspect-[4/3] overflow-hidden rounded-3xl md:order-2"
-        >
-          <Image
-            src="/images/real/about.jpg"
-            alt="Sifatli mebel kolleksiyasi"
-            fill
-            className="object-cover transition-transform duration-1000 hover:scale-110"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1f3d2b]/40 via-transparent to-transparent" />
-        </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }
+
 

@@ -2,128 +2,104 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, ShoppingBag, Search, Phone } from 'lucide-react';
+import Link from 'next/link';
 
-const navItems = [
-  { label: 'Bosh sahifa', href: '/#bosh-sahifa' },
-  { label: 'Mebel', href: '/#mebel' },
-  { label: 'Aksessuarlar', href: '/#aksessuarlar' },
-  { label: 'Online Magazine', href: '/online-magazine' },
-  { label: 'Biz haqimizda', href: '/#biz-haqimizda' }
+const navLinks = [
+  { label: 'Katalog', href: '#mebel' },
+  { label: 'To\'plamlar', href: '#aksessuarlar' },
+  { label: 'Biz haqimizda', href: '#biz-haqimizda' },
+  { label: 'Kontakt', href: '#footer' },
 ];
 
 export function Navbar() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <motion.header
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? 'py-3' : 'py-5 sm:py-8'
+    <header
+      className={`fixed inset-x-0 top-0 z-[100] transition-all duration-300 ${scrolled ? 'glass-header py-3' : 'bg-transparent py-5'
         }`}
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-        <motion.div
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className={`glass-card soft-ring rounded-2xl px-5 py-2.5 text-lg font-semibold tracking-wide text-beigeLight transition-all duration-300 ${scrolled ? 'bg-greenDeep/80' : ''
-            }`}
-        >
-          <span className="font-display text-goldAccent">Sof</span> Mebel
-        </motion.div>
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-10">
+        {/* Logo */}
+        <Link href="/" className="flex items-center gap-2">
+          <span className="text-2xl font-black tracking-tighter text-greenDeep">
+            SOF<span className="text-goldAccent">MEBEL</span>
+          </span>
+        </Link>
 
-        <nav className={`hidden items-center gap-2 rounded-2xl px-2 py-1.5 text-sm text-beigeLight transition-all duration-500 md:flex ${scrolled ? 'bg-greenDeep/90 shadow-soft backdrop-blur-lg' : 'bg-white/5 backdrop-blur-md'
-          }`}>
-          {navItems.map((item, idx) => (
-            <motion.a
-              key={item.label}
-              href={item.href}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 + idx * 0.1, duration: 0.5 }}
-              className="relative px-4 py-2 transition-colors hover:text-goldAccent"
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-8 md:flex">
+          {navLinks.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              className="text-sm font-bold uppercase tracking-widest text-greenDeep/70 transition-colors hover:text-goldAccent"
             >
-              {item.label}
-              <motion.span
-                className="absolute inset-0 -z-10 rounded-xl bg-white/10 opacity-0"
-                whileHover={{ opacity: 1 }}
-                transition={{ duration: 0.3 }}
-              />
-            </motion.a>
+              {link.label}
+            </Link>
           ))}
         </nav>
 
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          type="button"
-          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-          className="glass-card flex h-11 w-11 items-center justify-center rounded-2xl text-beigeLight md:hidden"
-          aria-label="Menyu"
-        >
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <AnimatePresence mode="wait">
-              {isMobileMenuOpen ? (
-                <motion.path
-                  key="close"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  exit={{ pathLength: 0 }}
-                  d="M6 6l12 12M18 6l-12 12"
-                  strokeLinecap="round"
-                />
-              ) : (
-                <motion.path
-                  key="menu"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  exit={{ pathLength: 0 }}
-                  d="M4 7h16M4 12h16M4 17h16"
-                  strokeLinecap="round"
-                />
-              )}
-            </AnimatePresence>
-          </svg>
-        </motion.button>
+        {/* Actions */}
+        <div className="flex items-center gap-6">
+          <a href="tel:+998712000000" className="hidden items-center gap-2 text-sm font-bold md:flex">
+            <Phone size={16} className="text-goldAccent" />
+            <span>+998 71 200 00 00</span>
+          </a>
+
+          <button className="group relative flex items-center gap-2 overflow-hidden rounded-full bg-greenDeep px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition-all hover:bg-goldAccent">
+            <ShoppingBag size={16} />
+            <span className="hidden lg:inline">Savatcha</span>
+          </button>
+
+          {/* Mobile Hamburguer */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="flex h-10 w-10 items-center justify-center rounded-lg bg-greenDeep/5 text-greenDeep md:hidden"
+          >
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
+      {/* Mobile Menu */}
       <AnimatePresence>
-        {isMobileMenuOpen && (
+        {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0, y: -20 }}
-            animate={{ opacity: 1, height: 'auto', y: 0 }}
-            exit={{ opacity: 0, height: 0, y: -20 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto mt-2 w-full max-w-7xl px-5 sm:px-8 lg:px-10 md:hidden"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="border-t border-greenDeep/5 bg-white md:hidden"
           >
-            <nav className="glass-card soft-ring overflow-hidden rounded-2xl border border-white/10 bg-greenDeep/95 p-2 text-beigeLight">
-              {navItems.map((item, idx) => (
-                <motion.a
-                  key={item.label}
-                  href={item.href}
-                  initial={{ x: -20, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ delay: idx * 0.05 }}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="block rounded-xl px-4 py-3 text-sm transition-colors hover:bg-white/10 hover:text-goldAccent"
+            <div className="flex flex-col gap-4 p-6">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-lg font-bold text-greenDeep hover:text-goldAccent"
                 >
-                  {item.label}
-                </motion.a>
+                  {link.label}
+                </Link>
               ))}
-            </nav>
+              <hr className="border-greenDeep/5" />
+              <div className="flex items-center gap-3 font-bold">
+                <Phone size={20} className="text-goldAccent" />
+                <span>+998 71 200 00 00</span>
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }
 

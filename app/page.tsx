@@ -10,18 +10,18 @@ import { Footer } from '@/components/Footer';
 export default function HomePage() {
   return (
     <>
-      <main className="relative overflow-hidden pb-10">
-        <div className="pointer-events-none absolute left-0 top-44 h-72 w-72 rounded-full bg-goldAccent/15 blur-3xl" />
-        <div className="pointer-events-none absolute right-0 top-[35rem] h-96 w-96 rounded-full bg-greenDeep/10 blur-3xl" />
-        <div className="relative mx-auto w-full max-w-[1600px] px-3 pt-3 sm:px-5 sm:pt-5">
+      <main className="relative">
+        <div className="relative mx-auto w-full max-w-[1600px] px-4 pt-4 sm:px-6 sm:pt-6">
           <Navbar />
           <Hero />
         </div>
-        <AboutSection />
-        <CollectionsSection />
-        <WhyChooseUsSection />
-        <ShowroomSection />
-        <CTASection />
+        <div className="space-y-4 lg:space-y-8">
+          <AboutSection />
+          <CollectionsSection />
+          <WhyChooseUsSection />
+          <ShowroomSection />
+          <CTASection />
+        </div>
       </main>
       <Footer />
     </>

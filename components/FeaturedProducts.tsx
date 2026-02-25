@@ -1,47 +1,36 @@
 'use client';
 
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 
 const products = [
-  { name: 'Qora divan', price: '$250', image: '/images/real/product-sofa.jpg' },
-  { name: 'Qora stul', price: '$100', image: '/images/real/product-chair.jpg' },
+  { name: 'Sifatli divan', price: '$250', image: '/images/real/product-sofa.jpg' },
+  { name: 'Klassik stul', price: '$100', image: '/images/real/product-chair.jpg' },
   { name: 'Yumshoq kreslo', price: '$170', image: '/images/real/product-armchair.jpg' }
 ];
 
 export function FeaturedProducts() {
   return (
-    <aside className="glass-card soft-ring w-full max-w-sm rounded-3xl p-6 text-beigeLight lg:max-w-xs">
-      <p className="mb-6 text-[0.6rem] font-bold uppercase tracking-[0.25em] text-goldAccent/80">Tanlangan mahsulotlar</p>
-      <ul className="space-y-4">
-        {products.map((product, idx) => (
-          <motion.li
+    <div className="w-full max-w-sm rounded-[2rem] bg-white/5 p-6 border border-white/5">
+      <p className="mb-4 text-[10px] font-black uppercase tracking-widest text-goldAccent">Tanlanganlar</p>
+      <ul className="space-y-3">
+        {products.map((product) => (
+          <li
             key={product.name}
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 1 + idx * 0.1 }}
-            whileHover={{ x: 5 }}
-            className="flex items-center justify-between gap-4 rounded-2xl border border-white/5 bg-white/5 p-3 transition-colors hover:bg-white/10"
+            className="flex items-center justify-between gap-4 rounded-xl bg-white/[0.02] p-2 border border-white/5"
           >
             <div className="flex items-center gap-3">
-              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-white/10">
+              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg">
                 <Image src={product.image} alt={product.name} fill className="object-cover" />
               </div>
-              <span className="text-sm font-medium">{product.name}</span>
+              <span className="text-sm font-bold text-white/80">{product.name}</span>
             </div>
-            <span className="text-sm font-bold text-goldAccent">{product.price}</span>
-          </motion.li>
+            <span className="text-sm font-black text-goldAccent">{product.price}</span>
+          </li>
         ))}
       </ul>
-      <motion.button
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-        type="button"
-        className="mt-8 w-full rounded-2xl bg-goldAccent py-4 text-xs font-bold uppercase tracking-widest text-greenDeep transition-all hover:bg-goldAccent-hover shadow-lg shadow-goldAccent/10"
-      >
-        Ko‘proq mahsulot
-      </motion.button>
-    </aside>
+      <button className="mt-6 w-full rounded-xl bg-goldAccent py-3 text-[10px] font-black uppercase tracking-widest text-greenDeep transition-all hover:bg-white hover:text-greenDeep">
+        Barcha mahsulotlar
+      </button>
+    </div>
   );
 }
-

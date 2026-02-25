@@ -20,30 +20,27 @@ const magazineStacks = [
 
 export function OnlineMagazineSection() {
   return (
-    <section id="online-magazine" className="mx-auto mt-10 w-full max-w-7xl px-5 sm:px-8 lg:mt-14 lg:px-10">
-      <div className="rounded-2xl border border-greenDeep/15 bg-[#f6f2e8] p-6 shadow-soft sm:p-8">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <section id="online-magazine" className="mt-20 py-24 bg-stone-50">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <div className="mb-12 flex items-end justify-between">
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-goldAccent">Online Magazine</p>
-            <h2 className="mt-2 font-display text-3xl text-greenDeep sm:text-4xl">Italian va Turkiya uslubida ilhomlar</h2>
+            <h2 className="mb-4 font-display text-4xl font-black text-greenDeep lg:text-5xl">Blog & Maqolalar</h2>
+            <p className="text-lg text-greenDeep/60">Interyer dizayni va mebel tanlash bo'yicha mutaxassis maslahatlari.</p>
           </div>
-          <span className="inline-flex w-fit items-center rounded-full border border-goldAccent/40 bg-goldAccent/15 px-4 py-1 text-sm font-medium text-greenDeep">
-            Tez orada
-          </span>
+          <span className="hidden md:block text-[10px] font-black uppercase tracking-widest text-goldAccent">Tez orada</span>
         </div>
-        <p className="mt-4 text-sm text-greenDeep/75">Tez orada ishga tushadi bu qism.</p>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-3">
           {magazineStacks.map((item) => (
             <article
               key={item.title}
-              className="rounded-2xl border border-greenDeep/10 bg-white/70 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-goldAccent/40"
+              className="group overflow-hidden rounded-3xl bg-white p-6 shadow-sm border border-black/5"
             >
-              <div className="relative mb-3 h-36 overflow-hidden rounded-xl border border-greenDeep/10">
-                <Image src={item.image} alt={item.title} fill className="object-cover" />
+              <div className="relative mb-6 h-48 overflow-hidden rounded-2xl">
+                <Image src={item.image} alt={item.title} fill className="object-cover transition-transform group-hover:scale-105" />
               </div>
-              <h3 className="font-display text-xl text-greenDeep">{item.title}</h3>
-              <p className="mt-2 text-sm text-greenDeep/75">{item.description}</p>
+              <h3 className="mb-4 font-display text-2xl font-black text-greenDeep">{item.title}</h3>
+              <p className="text-sm leading-relaxed text-greenDeep/60">{item.description}</p>
             </article>
           ))}
         </div>

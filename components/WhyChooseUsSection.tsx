@@ -1,100 +1,89 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Leaf, ShieldCheck, PenTool } from 'lucide-react';
+import { ShieldCheck, Sparkles, Globe, Zap, Heart } from 'lucide-react';
 
-const highlights = [
+const features = [
   {
-    title: 'Tabiiy materiallar',
-    description: 'Yog‘och, mato va aksessuarlar sifat nazoratidan o‘tgan premium materiallardan tanlanadi.',
-    icon: Leaf
+    title: 'Italiya Dizayni',
+    desc: 'Yevropa standartlari asosida yaratilgan eksklyuziv modellar.',
+    icon: Sparkles
   },
   {
-    title: 'Moslashtirilgan dizayn',
-    description: 'Har bir buyurtma interyer uslubingizga mos rang, o‘lcham va kompozitsiya bilan tayyorlanadi.',
-    icon: PenTool
-  },
-  {
-    title: 'Kafolat va servis',
-    description: 'Yetkazib berishdan keyin ham montaj va servis qo‘llab-quvvatlovi davom etadi.',
+    title: '2 Yillik Kafolat',
+    desc: 'Sifatga ishonchimiz komil, shuning uchun to\'liq kafolat beramiz.',
     icon: ShieldCheck
+  },
+  {
+    title: 'Tezkor Yetkazish',
+    desc: '10 kun ichida xavfsiz logistika xizmati butun respublika bo\'ylab.',
+    icon: Zap
+  },
+  {
+    title: 'Ekologik Toza',
+    desc: 'Faqat tabiiy va sertifikatlangan premium materiallar.',
+    icon: Globe
   }
 ];
 
 const stats = [
   { value: '12+', label: 'Yillik tajriba' },
-  { value: '4.9', label: 'Mijoz bahosi' },
-  { value: '900+', label: 'Tayyor loyiha' }
+  { value: '900+', label: 'Loyihalar' },
+  { value: '100%', label: 'Sifat kafolati' }
 ];
 
 export function WhyChooseUsSection() {
   return (
-    <section className="mx-auto mt-20 w-full max-w-7xl px-5 sm:px-8 lg:mt-32 lg:px-10">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.98 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="grid gap-8 rounded-[2.5rem] bg-greenDeep p-8 text-beigeLight shadow-soft md:grid-cols-[1.2fr_0.8fr] md:p-16 lg:gap-16"
-      >
-        <div>
-          <motion.p
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-goldAccent"
-          >
-            Nega Sof Mebel
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="mt-4 font-display text-4xl leading-[1.2] sm:text-5xl"
-          >
-            Sifat, uslub va <span className="text-goldAccent">qulaylik</span> bir joyda
-          </motion.h2>
+    <section className="bg-greenDeep py-24 lg:py-40 text-white">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
 
-          <div className="mt-12 space-y-6">
-            {highlights.map((item, idx) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 + idx * 0.1 }}
-                className="group flex gap-5 rounded-[2rem] border border-white/5 bg-white/5 p-6 transition-colors hover:bg-white/10"
-              >
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-goldAccent/10 text-goldAccent transition-transform group-hover:scale-110">
-                  <item.icon size={28} strokeWidth={1.5} />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-goldAccent">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-beigeLight/60">{item.description}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+        {/* Header */}
+        <div className="mb-20">
+          <h2 className="mb-6 font-display text-5xl font-black leading-[1.1] tracking-tighter sm:text-6xl">
+            Nega aynan <br />
+            <span className="text-goldAccent">SOF MEBEL?</span>
+          </h2>
+          <p className="max-w-xl text-lg text-white/60">
+            Biz har bir mijoz uchun alohida yondashuv va yuqori sifatni kafolatlaymiz.
+            Mebelimiz uzoq yillar davomida sizga xizmat qiladi.
+          </p>
         </div>
 
-        <div className="flex flex-col justify-end gap-6 lg:pb-6">
-          {stats.map((stat, idx) => (
+        {/* Features Grid */}
+        <div className="mb-32 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {features.map((item, idx) => (
             <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              key={idx}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.4 + idx * 0.1 }}
-              className="glass-card-dark flex flex-col items-center rounded-[2rem] p-8 text-center"
+              transition={{ duration: 0.6, delay: idx * 0.1 }}
+              className="rounded-3xl bg-white/5 p-8 border border-white/5"
             >
-              <p className="font-display text-5xl font-bold text-goldAccent">{stat.value}</p>
-              <p className="mt-3 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-beigeLight/50">{stat.label}</p>
+              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-goldAccent text-greenDeep">
+                <item.icon size={24} />
+              </div>
+              <h4 className="mb-4 text-xl font-black">{item.title}</h4>
+              <p className="text-sm leading-relaxed text-white/40">
+                {item.desc}
+              </p>
             </motion.div>
           ))}
         </div>
-      </motion.div>
+
+        {/* Stats Grid */}
+        <div className="grid gap-12 sm:grid-cols-3 border-t border-white/5 pt-16">
+          {stats.map((stat, idx) => (
+            <div key={idx} className="text-center md:text-left">
+              <p className="mb-2 text-5xl font-black text-goldAccent lg:text-6xl">{stat.value}</p>
+              <p className="text-xs font-black uppercase tracking-widest text-white/30">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+
+      </div>
     </section>
   );
 }
+
 
