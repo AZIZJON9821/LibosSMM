@@ -8,24 +8,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        greenDeep: {
-          DEFAULT: '#0A1A12', // Midnight Forest (Deeper)
-          light: '#142D21',
-          dark: '#050D09',
-          muted: '#1A3328',
+        sapphire: {
+          DEFAULT: '#1E3A8A',
+          light: '#2563EB',
+          dark: '#172554',
         },
-        beigeLight: {
-          DEFAULT: '#FDFCF9',
-          dark: '#F5F2EB',
-          accent: '#FFFFFF',
-        },
-        goldAccent: {
-          DEFAULT: '#D4AF37', // Pure Luxury Gold
+        gold: {
+          DEFAULT: '#D4AF37',
           light: '#E5C76B',
           dark: '#B8860B',
-          glow: '#F9E8A1',
         },
+        pearl: '#FDFCFB',
         charcoal: '#0F0F0F',
+        text: {
+          DEFAULT: '#1F2937',
+          muted: '#6B7280',
+        },
       },
       fontFamily: {
         sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],

@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Sof Mebel | Premium mebel showroom',
-  description: 'Sof Mebel bilan uyingiz uchun zamonaviy va sifatli mebellarni kashf eting.'
+  title: 'LIBOS SSM | Premium kiyim-kechak brendi',
+  description: 'LIBOS SSM bilan o\'z uslubingizni va shaxsiyligingizni kashf eting. Premium sifatli liboslar va aksessuarlar.'
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

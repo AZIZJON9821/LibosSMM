@@ -2,65 +2,49 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Maximize2 } from 'lucide-react';
 
-const galleryImages = [
-  { src: '/images/real/showroom-main.jpg', label: 'Markaziy Showroom' },
-  { src: '/images/real/showroom-side-1.jpg', label: 'Oshxona Brend-Zonasi' },
-  { src: '/images/real/showroom-side-2.jpg', label: 'Dam olish hududi' },
-  { src: '/images/real/collection-bedroom.jpg', label: 'Yotoqxona Suite' }
+const gallery = [
+  '/assets/images/hero.jpg',
+  '/assets/images/men-1.jpg',
+  '/assets/images/women.jpg',
+  '/assets/images/men-2.jpg',
+  '/assets/images/men-3.jpg',
+  '/assets/images/hero.jpg'
 ];
 
 export function ShowroomSection() {
   return (
-    <section id="aksessuarlar" className="bg-white py-24 lg:py-40">
+    <section id="featured" className="bg-white py-24 lg:py-40">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-
-        {/* Header */}
-        <div className="mb-20">
-          <h2 className="mb-6 font-display text-5xl font-black leading-[1.1] tracking-tighter text-greenDeep lg:text-6xl">
-            Bizning <span className="text-goldAccent">Showroom</span>
-          </h2>
-          <p className="max-w-xl text-lg text-greenDeep/60">
-            Mebellarimizni jonli ko&apos;rish va ularning sifatiga shaxsan ishonch hosil qilish uchun showroomimizga tashrif buyuring.
+        
+        <div className="text-center mb-16">
+          <h2 className="section-title">Bizning <span className="text-gold italic">Lookbook</span></h2>
+          <p className="section-subtitle">
+            Eng so&apos;nggi urfdagi va trenddagi modellarimiz bilan tanishing.
           </p>
         </div>
 
-        {/* Gallery Grid */}
-        <div className="grid gap-8 md:grid-cols-2">
-          {galleryImages.map((item, idx) => (
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:gap-8">
+          {gallery.map((src, i) => (
             <motion.div
-              key={idx}
-              initial={{ opacity: 0, scale: 0.98 }}
+              key={i}
+              initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
-              className="group relative h-[400px] overflow-hidden rounded-3xl"
+              transition={{ delay: i * 0.1 }}
+              className="group relative aspect-[3/4] overflow-hidden rounded-2xl bg-pearl shadow-lg"
             >
               <Image
-                src={item.src}
-                alt={item.label}
+                src={src}
+                alt={`Gallery ${i}`}
                 fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                className="object-cover transition-transform duration-700 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity group-hover:opacity-100" />
-
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-all group-hover:opacity-100">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white">
-                  <Maximize2 size={32} />
-                </div>
-              </div>
-
-              <div className="absolute bottom-8 left-8">
-                <p className="text-sm font-black uppercase tracking-widest text-white">{item.label}</p>
-              </div>
+              <div className="absolute inset-0 bg-sapphire/20 opacity-0 transition-opacity group-hover:opacity-100" />
             </motion.div>
           ))}
         </div>
-
       </div>
     </section>
   );
 }
-
-

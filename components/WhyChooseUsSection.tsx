@@ -5,30 +5,30 @@ import { ShieldCheck, Sparkles, Globe, Zap } from 'lucide-react';
 
 const features = [
   {
-    title: 'Italiya Dizayni',
-    desc: 'Yevropa standartlari asosida yaratilgan eksklyuziv modellar.',
+    title: 'Fransuz Dizayni',
+    desc: 'Yuqori moda standartlari asosida yaratilgan eksklyuziv modellar.',
     icon: Sparkles
   },
   {
-    title: '2 Yillik Kafolat',
-    desc: 'Sifatga ishonchimiz komil, shuning uchun to&apos;liq kafolat beramiz.',
+    title: 'Premium Sifat',
+    desc: 'Sifatga ishonchimiz komil, shuning uchun har bir mahsulotga javob beramiz.',
     icon: ShieldCheck
   },
   {
     title: 'Tezkor Yetkazish',
-    desc: '10 kun ichida xavfsiz logistika xizmati butun respublika bo&apos;ylab.',
+    desc: '24 soat ichida butun respublika bo&apos;ylab yetkazib berish xizmati.',
     icon: Zap
   },
   {
-    title: 'Ekologik Toza',
-    desc: 'Faqat tabiiy va sertifikatlangan premium materiallar.',
+    title: 'Tabiiy Matolar',
+    desc: 'Faqat tabiiy va sertifikatlangan premium materiallardan foydalanamiz.',
     icon: Globe
   }
 ];
 
 const stats = [
-  { value: '12+', label: 'Yillik tajriba' },
-  { value: '900+', label: 'Loyihalar' },
+  { value: '10+', label: 'Yillik tajriba' },
+  { value: '5000+', label: 'Mamnun mijozlar' },
   { value: '100%', label: 'Sifat kafolati' }
 ];
 
@@ -41,11 +41,11 @@ export function WhyChooseUsSection() {
         <div className="mb-20">
           <h2 className="mb-6 font-display text-5xl font-black leading-[1.1] tracking-tighter sm:text-6xl">
             Nega aynan <br />
-            <span className="text-goldAccent">SOF MEBEL?</span>
+            <span className="text-goldAccent">LIBOS SSM?</span>
           </h2>
           <p className="max-w-xl text-lg text-white/60">
             Biz har bir mijoz uchun alohida yondashuv va yuqori sifatni kafolatlaymiz.
-            Mebelimiz uzoq yillar davomida sizga xizmat qiladi.
+            Liboslarimiz uzoq yillar davomida sizga xizmat qiladi.
           </p>
         </div>
 

@@ -2,84 +2,94 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { ArrowRight, Box, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Star, ShieldCheck, Truck } from 'lucide-react';
 
 export function Hero() {
   return (
-    <section
-      id="bosh-sahifa"
-      className="relative min-h-[90vh] w-full overflow-hidden bg-white pt-32 lg:pt-40"
-    >
+    <section className="relative min-h-[90vh] w-full bg-pearl pt-24 lg:pt-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
-
+          
           {/* Content */}
-          <div className="relative z-10 max-w-2xl">
+          <div className="flex flex-col justify-center">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <div className="mb-6 flex items-center gap-3 text-goldAccent">
-                <Box size={20} />
-                <span className="text-xs font-black uppercase tracking-[0.3em]">Premium Kolleksiya 2024</span>
+              <div className="mb-6 flex items-center gap-2 text-gold">
+                <Star size={16} fill="currentColor" />
+                <Star size={16} fill="currentColor" />
+                <Star size={16} fill="currentColor" />
+                <Star size={16} fill="currentColor" />
+                <Star size={16} fill="currentColor" />
+                <span className="ml-2 text-xs font-bold uppercase tracking-widest text-text/50">Premium Sifat</span>
               </div>
 
-              <h1 className="mb-8 font-display text-6xl font-black leading-[1.1] tracking-tighter text-greenDeep sm:text-7xl lg:text-8xl">
-                Sifatli mebel <br />
-                <span className="text-goldAccent">shinam</span> uylar uchun
+              <h1 className="mb-8 font-serif text-6xl font-black leading-[1.1] text-sapphire lg:text-8xl">
+                O&apos;z uslubingizga <br />
+                <span className="text-gold italic">yangi nafas</span> bering
               </h1>
 
-              <p className="mb-10 text-lg leading-relaxed text-greenDeep/60">
-                Biz nafaqat mebel sotamiz, balki uyingizda qulaylik va estetika uyg&apos;unligini yaratamiz.
-                Har bir detalda hashamat va san&apos;at mujassam.
+              <p className="mb-10 max-w-lg text-lg leading-relaxed text-text-muted">
+                LIBOS SSM bilan yuqori moda va sifat uyg&apos;unligini kashf eting. Bizning har bir libosimiz sizning shaxsiyligingizni ta&apos;kidlash uchun yaratilgan.
               </p>
 
-              <div className="mb-10 flex flex-wrap gap-6">
-                {['Bepul o\'lchash', '10 kun yetkazish', '2 yillik kafolat'].map((item) => (
-                  <div key={item} className="flex items-center gap-2 text-sm font-bold text-greenDeep/80">
-                    <CheckCircle2 size={16} className="text-goldAccent" />
-                    <span>{item}</span>
+              <div className="mb-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                {[
+                  { icon: ShieldCheck, text: '100% Tabiiy Matolar' },
+                  { icon: Truck, text: 'Bepul Yetkazib Berish' }
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-sapphire/5 text-gold">
+                       <item.icon size={20} />
+                    </div>
+                    <span className="text-sm font-bold text-sapphire">{item.text}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="flex flex-col gap-4 sm:flex-row">
-                <button className="flex h-16 items-center justify-center gap-3 rounded-xl bg-greenDeep px-10 text-sm font-bold uppercase tracking-widest text-white transition-all hover:bg-goldAccent">
-                  Katalogni ko&apos;rish
+              <div className="flex flex-wrap gap-4">
+                <button className="btn-primary">
+                  Kolleksiyani Ko&apos;rish
                   <ArrowRight size={18} />
                 </button>
-                <button className="flex h-16 items-center justify-center rounded-xl border border-greenDeep/10 bg-white px-10 text-sm font-bold uppercase tracking-widest text-greenDeep transition-all hover:bg-greenDeep/5">
+                <button className="btn-outline">
                   Biz bilan bog&apos;lanish
                 </button>
               </div>
             </motion.div>
           </div>
 
-          {/* Image Showcase */}
+          {/* Image */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="relative aspect-square w-full lg:aspect-auto lg:h-[600px]"
+            transition={{ duration: 1 }}
+            className="relative"
           >
-            <div className="absolute inset-0 rounded-[3rem] bg-greenDeep/5 overflow-hidden shadow-2xl">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl shadow-2xl">
               <Image
-                src="/images/real/hero.jpg"
-                alt="Premium Furniture"
+                src="/assets/images/hero.jpg"
+                alt="Premium Fashion"
                 fill
                 priority
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-greenDeep/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-sapphire/40 to-transparent" />
             </div>
 
-            {/* Decorative Element */}
-            <div className="absolute -bottom-10 -left-10 hidden h-40 w-40 rounded-3xl bg-goldAccent p-6 lg:block">
-              <p className="text-4xl font-black text-white">12+</p>
-              <p className="text-[10px] font-black uppercase tracking-widest text-white/80">Yillik Tajriba</p>
+            {/* Stats Card */}
+            <div className="absolute -bottom-10 -left-10 hidden rounded-2xl bg-white p-8 shadow-2xl lg:block">
+              <p className="text-4xl font-black text-sapphire">5000+</p>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-gold">Mamnun Mijozlar</p>
             </div>
-            <div className="absolute -top-10 -right-10 hidden h-32 w-32 rounded-full border-[20px] border-greenDeep/5 lg:block" />
+
+            <div className="absolute -right-6 -top-6 hidden h-32 w-32 items-center justify-center rounded-full bg-gold/10 p-4 lg:flex">
+                <div className="h-full w-full rounded-full border-2 border-dashed border-gold flex items-center justify-center animate-spin-slow">
+                   <span className="font-serif text-sm font-bold text-gold">LIBOS SSM</span>
+                </div>
+            </div>
           </motion.div>
 
         </div>
@@ -87,4 +97,3 @@ export function Hero() {
     </section>
   );
 }
-
